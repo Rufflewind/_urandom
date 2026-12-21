@@ -92,6 +92,8 @@ class D9GridSpec:
             # every tile has 2 linked and 2 unlinked, so unknown can be
             # deduced if and only if 2 linked or 2 unlinked sides are known
             remaining = +1 if counts[-1] == 2 else -1 if counts[+1] == 2 else 0
+            if counts[-1] > 2 or counts[+1] > 2:
+                return None
             if remaining == 0:
                 continue
             for side, link in enumerate(links):
@@ -157,6 +159,8 @@ class D9GridSpec:
                     possible_grid = list(grid)
                     possible_grid[self.at(i, j)] = possible.char
                     possible_grid = self.local_deduce(possible_grid)
+                    if possible_grid is None:
+                        continue
                     feasible = self.check_feasible(possible_grid)
                     if feasible is True:
                         return possible_grid
@@ -206,3 +210,8 @@ assert day9a(D9_INPUT1) == 290521
 assert day9a(D9_INPUT2) == 1853455
 assert day9b(D9_INPUT1) == 662985
 assert day9b(D9_INPUT2) == 2663193
+
+print('inp')
+import pathlib
+inp = pathlib.Path('/home/fyl/windows/Downloads/input.txt').read_text()
+assert day9b(inp) == 8713616219
